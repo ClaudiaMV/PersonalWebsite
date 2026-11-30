@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+:root {
+  --hero: #0a0b12;
+  --page: #0a0b12;
+  --gold: #a5834b;
+  --link: #4CA5C7;
+  --link-hover: #f1eee7;
+  --olive: #878657;
+  --ink: #f1eee7;
+  --muted: #c0bdb8;
+  --line: #393b40;
+  --font: 'Poppins', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  --bs-body-bg: var(--page);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--font);
+}
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; padding: 0 !important; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.65; }
+/* Remove the standard Quarto title and page gutters for the custom homepage. */
+#title-block-header, #quarto-header, #quarto-margin-sidebar, #quarto-sidebar { display: none !important; }
+#quarto-content { display: block !important; padding: 0 !important; margin: 0 !important; }
+main.content, #quarto-document-content { display: block; width: 100%; max-width: none; margin: 0 !important; padding: 0 !important; }
+.personal-site, .personal-site * { box-sizing: border-box; }
+.personal-site h1, .personal-site h2, .personal-site h3, .personal-site h4 { font-family: var(--font); border: 0; padding: 0; margin: 0; font-weight: 400; line-height: 1.2; }
+
+.personal-site a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color .18s, background .18s, border-color .18s;
+}
+
+.personal-site a:hover {
+  color: var(--link-hover);
+}
+
+
+.personal-site a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.hero { background: var(--hero); min-height: min(82vh, 780px); display: flex; flex-direction: column; justify-content: space-between; }
+.hero-content { width: min(100%, 1500px); margin: 0 auto; padding: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px; align-items: start; }
+.identity { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+.portrait { position: relative; flex: 0 0 clamp(105px, 15vw, 205px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #222428; color: var(--muted); font-size: 24px; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); }
+.portrait img[hidden] { display: none; }
+.identity h1 { color: var(--gold); font-size: clamp(23px, 2.8vw, 38px); text-transform: uppercase; letter-spacing: .15em; }
+.identity p { color: var(--gold); text-transform: uppercase; font-size: clamp(12px, 1.3vw, 17px); letter-spacing: .15em; margin: 6px 0 0; }
+.about { display: flex; flex-direction: column; align-items: flex-end; text-align: right; padding-top: 8px; }
+.research-logo { display: block; width: clamp(185px, 24vw, 320px); height: auto; margin: 0 -10px 18px 0; }
+.about h2 { color: var(--gold); font-size: clamp(25px, 2.6vw, 34px); text-transform: uppercase; }
+.pronouns { color: var(--gold); font-size: 15px; text-transform: uppercase; margin: 0 0 12px; }
+.bio { color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); line-height: 1.45; letter-spacing: .10em; max-width: 540px; margin: 0 0 30px; }
+.personal-site .contact-button { display: inline-block; background: var(--olive); color: #fff; text-transform: uppercase; letter-spacing: .15em; font-size: 13px; padding: 15px 25px; }
+.personal-site .contact-button:hover { background: var(--gold); color: var(--hero); }
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-navigation {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  margin: 160px 0 0 25px;
+  padding: 0;
+}
+
+.home-navigation a { color: var(--ink); text-transform: uppercase; font-size: 13px; letter-spacing: .18em; padding: 8px 0; }
+.home-navigation a:hover { color: var(--gold); }
+
+
+.site-section { padding: 48px clamp(24px, 5vw, 75px) 85px; border-top: none; min-height: 330px; }
+.site-section > h2 { text-align: center; text-transform: uppercase; color: var(--gold); font-size: clamp(24px, 2.4vw, 32px); font-weight: 300;margin-bottom: 44px; }
+
+.section-content { max-width: 1040px; margin: 0 auto; }
+.news-entry { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 16px 0 30px; }
+.news-entry time { color: var(--ink); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.news-entry h3 { color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 8px; }
+.news-entry p { color: var(--muted); max-width: 650px; margin: 0; }
+.section-label { color: var(--gold); font-size: 19px; margin-bottom: 15px !important; }
+
+.publication-entry { padding: 20px 0; border-bottom: none; }
+.publication-entry h4 { font-size: 20px; margin-bottom: 5px; }
+.publication-entry p { margin: 4px 0; color: var(--muted); }
+.publication-year { font-size: 13px; color: var(--gold) !important; }
+
+.publication-entry a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.publication-entry a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+
+.resource-list { padding: 0; margin: 0; list-style: none; }
+.resource-list li { border-bottom: none; }
+.resource-list a { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; color: var(--ink); }
+.resource-list a span { color: var(--gold); white-space: nowrap; }
+.cv-actions, .social-links { display: flex; flex-wrap: wrap; gap: 15px 25px; justify-content: center; }
+
+.cv-actions .outline-button {
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.cv-actions .outline-button:hover {
+  background: var(--gold);
+  color: var(--hero);
+}
+
+.cv-preview { display: block; width: 100%; height: min(900px, 85vh); border: 1px solid var(--line); margin-top: 24px; }
+.socials-section { min-height: 240px; }
+.personal-footer { border-top: none; padding: 24px clamp(24px, 5vw, 75px); display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 13px; }
+@media (max-width: 850px) { .hero-content { grid-template-columns: 1fr; gap: 36px; } .about { align-items: flex-start; text-align: left; } .research-logo { align-self: flex-end; width: 190px; margin: -8px 0 12px; } .hero { min-height: auto; } .home-navigation { justify-content: flex-start; gap: 14px 25px; } }
+@media (max-width: 480px) { .identity { align-items: center; gap: 15px; } .portrait { flex-basis: 85px; } .identity h1 { font-size: 23px; } .identity p { font-size: 11px; } .hero-content { padding: 24px; } .research-logo { align-self: center; } .home-navigation { padding: 15px 24px 25px; } .home-navigation a { font-size: 11px; } .news-entry { grid-template-columns: 1fr; gap: 8px; } .site-section { padding-bottom: 50px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+
+/* ==========================================
+   PUBLICATIONS — INTERACTIVE TABS
+   ========================================== */
+
+.panel-tabset .nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  border-bottom: none;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* Inactive tabs */
+
+.panel-tabset .nav-tabs .nav-link {
+  background: transparent;
+  border: none;
+  border-bottom: none;
+  border-radius: 0;
+  color: #f1eee7;
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+/* Active tab */
+
+.panel-tabset .nav-tabs .nav-link.active {
+  background: transparent;
+  color: #a5834b;
+  border-bottom: none;
+}
+
+/* Hover effect */
+
+.panel-tabset .nav-tabs .nav-link:hover {
+  color: #a5834b;
+}
+
+/* Content underneath the tabs */
+
+.panel-tabset .tab-content {
+  background: transparent;
+  border: none;
+  padding: 20px 0;
+}
+
+
+
+
+/* Back to Home navigation */
+
+.back-home {
+  display: inline-block;
+  color: var(--gold);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  text-decoration: none;
+  margin: 25px 0 0 30px;
+  transition: color .18s;
+}
+
+.back-home:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+
+@media (max-width: 850px) {
+  .home-navigation {
+    margin: 30px 0 0 0;
+    padding: 0;
+    gap: 10px;
+  }
+}
+
+
+
+/* ==========================================
+   CONTACT FORM
+   ========================================== */
+
+.contact-panel {
+  width: 100%;
+  max-width: 540px;
+  text-align: right;
+}
+
+/* Reach Out button */
+
+.contact-panel summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.contact-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.contact-panel summary:hover {
+  background: var(--gold);
+  color: var(--hero);
+}
+
+/* Form layout */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+  text-align: left;
+  width: 100%;
+}
+
+/* Field labels */
+
+.contact-form label {
+  color: var(--gold);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Text fields */
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+}
+
+/* Placeholder text */
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--muted);
+  opacity: .6;
+}
+
+/* Selected field */
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* Send button */
+
+.send-button {
+  align-self: flex-end;
+  background: var(--olive);
+  color: var(--ink);
+  border: none;
+  border-radius: 0;
+  padding: 14px 25px;
+  font-family: var(--font);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+
+.send-button:hover {
+  background: var(--gold);
+  color: var(--hero);
+}
+
+.send-button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+/* Submission confirmation */
+
+#form-status {
+  color: var(--gold);
+  font-size: 14px;
+  text-align: right;
+}
+
+/* ==========================================
+   EXPANDABLE NEWS
+   ========================================== */
+
+.news-panel {
+  width: 100%;
+}
+
+/* NEWS navigation label */
+
+.news-panel summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .18em;
+  padding: 8px 0;
+}
+
+/* Remove the default triangle */
+
+.news-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Expand and collapse symbols */
+
+.news-panel summary::after {
+  content: "+";
+  margin-left: 15px;
+  color: var(--gold);
+}
+
+.news-panel[open] summary::after {
+  content: "−";
+}
+
+/* Hover and active colours */
+
+.news-panel summary:hover,
+.news-panel[open] summary {
+  color: var(--gold);
+}
+
+/* Expanded news container */
+
+.news-content {
+  max-width: 380px;
+  margin: 15px 0 10px 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--gold);
+  text-align: left;
+}
+
+/* Individual news entries */
+
+.news-item {
+  margin-bottom: 20px;
+}
+
+.news-item time {
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.news-item p {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+/* SOCIAL AND ACADEMIC PROFILES */
+
+.social-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 25px 40px;
+  margin-top: 30px;
+  border-top: none;
+}
+
+.personal-site .social-footer a {
+  color: var(--gold);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  text-decoration: none;
+}
+
+.personal-site .social-footer a:hover {
+  color: var(--ink);
+}
+
+
+/* APA PUBLICATION REFERENCES */
+
+.apa-reference {
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+
+  padding-left: 2em;
+  text-indent: -2em;
+
+  margin-bottom: 25px;
+}
+
+.apa-reference a {
+  color: var(--link, #4CA5C7);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.apa-reference a:hover {
+  color: var(--ink);
+}
