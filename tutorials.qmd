@@ -1,0 +1,18 @@
+---
+title: "Tutorials"
+---
+
+
+[← Back to Home](index.qmd){.back-home}
+
+
+```{=html}
+ 
+  <section class="site-section" id="tutorials">
+    <h2>Tutorials</h2>
+    <div class="section-content">
+      <ul class="resource-list"><li><a href="documents/tutorials/NLP_Espannol.pdf">Natural language processing (Spanish) <span>PDF ↗</span></a></li></ul>
+    </div>
+  </section>
+
+```

@@ -1,0 +1,14 @@
+ ---
+title: "Socials"
+---
+
+[← Back to Home](index.qmd){.back-home}
+
+ 
+```{=html}
+ <section class="site-section socials-section" id="socials">
+    <h2>Socials</h2>
+    <div class="section-content social-links"><a href="https://github.com/ClaudiaMV">GitHub ↗</a><a href="mailto:cmorale2@ualberta.ca">Email ↗</a><!-- Add Google Scholar and ORCID URLs here. --></div>
+  </section>
+</div>
+```

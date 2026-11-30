@@ -1,0 +1,113 @@
+---
+title: "Publications"
+engine: knitr
+execute:
+  echo: false
+  cache: false
+  freeze: false
+---
+
+[← Back to Home](index.qmd){.back-home}
+
+:::: {.site-section}
+
+```{=html}
+<h2>Publications</h2>
+```
+
+```{r}
+#| label: setup-publications
+#| include: false
+
+library(htmltools)
+
+publications <- read.csv(
+  "data/publications.csv",
+  fileEncoding = "UTF-8-BOM",
+  colClasses = "character",
+  na.strings = "",
+  stringsAsFactors = FALSE
+)
+
+publications[is.na(publications)] <- ""
+publications[] <- lapply(publications, trimws)
+
+required <- c("type", "authors", "year", "title", "journal",
+              "volume", "issue", "pages", "doi", "date", "descriptor")
+stopifnot(all(required %in% names(publications)))
+
+esc <- function(x) as.character(htmlEscape(x))
+
+format_publications <- function(publication_type) {
+  df <- publications[publications$type == publication_type, , drop = FALSE]
+  if (nrow(df) == 0) {
+    cat("No publications in this category yet.\n\n")
+    return(invisible(NULL))
+  }
+  df <- df[order(-suppressWarnings(as.numeric(df$year)), df$authors,
+                 df$title, na.last = FALSE), , drop = FALSE]
+
+  for (i in seq_len(nrow(df))) {
+    p <- df[i, ]
+    authors <- gsub("Morales Valiente, C.",
+                    "<strong>Morales Valiente, C.</strong>",
+                    esc(p$authors), fixed = TRUE)
+    date <- paste0(p$year, if (nzchar(p$date)) paste0(", ", p$date) else "")
+    title <- sub("\\.$", "", p$title)
+    ref <- paste0(authors, " (", esc(date), "). ")
+
+    if (publication_type == "Journal Article") {
+      ref <- paste0(ref, esc(title), ". <em>", esc(p$journal), "</em>")
+      if (nzchar(p$volume)) ref <- paste0(ref, ", <em>", esc(p$volume), "</em>")
+      if (nzchar(p$issue)) ref <- paste0(ref, "(", esc(p$issue), ")")
+      if (nzchar(p$pages)) ref <- paste0(ref, ", ", esc(p$pages))
+      ref <- paste0(ref, ".")
+    } else {
+      descriptor <- p$descriptor
+      if (!nzchar(descriptor)) {
+        descriptor <- if (publication_type == "Preprint") "Preprint" else "Preregistration"
+      }
+      ref <- paste0(ref, "<em>", esc(title), "</em> [", esc(descriptor), "].")
+      if (nzchar(p$journal)) ref <- paste0(ref, " ", esc(p$journal), ".")
+    }
+
+    url <- p$doi
+    if (startsWith(url, "10.")) url <- paste0("https://doi.org/", url)
+    if (grepl("^https?://", url)) {
+      ref <- paste0(ref, ' <a href="', htmlEscape(url, attribute = TRUE),
+                    '" target="_blank" rel="noopener noreferrer">', esc(url), "</a>")
+    }
+    cat('<div class="apa-reference">', ref, '</div>\n\n', sep = "")
+  }
+}
+```
+
+::: {.panel-tabset}
+
+## Journal Articles
+
+```{r}
+#| label: journal-articles
+#| results: asis
+format_publications("Journal Article")
+```
+
+## Preprints
+
+```{r}
+#| label: preprints
+#| results: asis
+format_publications("Preprint")
+```
+
+## Preregistrations
+
+```{r}
+#| label: preregistrations
+#| results: asis
+format_publications("Preregistration")
+```
+
+:::
+
+::::

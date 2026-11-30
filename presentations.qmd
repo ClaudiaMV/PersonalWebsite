@@ -1,0 +1,190 @@
+
+---
+title: "Presentations"
+engine: knitr
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+  freeze: false
+---
+
+[← Back to Home](index.qmd){.back-home}
+
+:::: {.site-section}
+
+```{=html}
+<h2>Presentations</h2>
+```
+
+```{r}
+#| label: setup-presentations
+#| include: false
+
+library(htmltools)
+
+# Read presentation data
+
+presentations <- read.csv(
+  "data/presentations.csv",
+  fileEncoding = "UTF-8-BOM",
+  colClasses = "character",
+  na.strings = "",
+  stringsAsFactors = FALSE
+)
+
+presentations[is.na(presentations)] <- ""
+presentations[] <- lapply(presentations, trimws)
+
+# Format presentations
+
+format_presentations <- function(presentation_type) {
+
+  df <- presentations[
+    presentations$type == presentation_type, ,
+    drop = FALSE
+  ]
+
+  if (nrow(df) == 0) {
+    cat("No presentations in this category yet.\n\n")
+    return(invisible(NULL))
+  }
+
+  # Sort by year
+
+  df <- df[order(
+    -as.numeric(df$year),
+    df$authors,
+    df$title
+  ), ]
+
+  for (i in seq_len(nrow(df))) {
+
+    p <- df[i, ]
+
+    # Authors: highlight my name
+
+    authors <- gsub(
+      "Morales Valiente, C.",
+      "<strong>Morales Valiente, C.</strong>",
+      htmlEscape(p$authors),
+      fixed = TRUE
+    )
+
+    # Year and date
+
+    date <- paste0(
+      p$year,
+      if (nzchar(p$date)) paste0(", ", p$date) else ""
+    )
+
+    # Presentation type
+
+    descriptor <- p$descriptor
+
+    if (!nzchar(descriptor)) {
+      descriptor <- if (presentation_type == "Poster") {
+        "Poster presentation"
+      } else {
+        "Paper presentation"
+      }
+    }
+
+    # Construct APA-style reference
+
+    reference <- paste0(
+      authors,
+      " (", htmlEscape(date), "). ",
+      "<em>", htmlEscape(sub("\\.$", "", p$title)), "</em> ",
+      "[", htmlEscape(descriptor), "]."
+    )
+
+    # Conference and location
+
+    venue <- c(p$conference, p$location)
+    venue <- venue[nzchar(venue)]
+
+    if (length(venue) > 0) {
+      reference <- paste0(
+        reference,
+        " ",
+        htmlEscape(paste(venue, collapse = ", ")),
+        "."
+      )
+    }
+
+    # External links
+
+    if (grepl("^https?://", p$url)) {
+      reference <- paste0(
+        reference,
+        ' <a href="',
+        htmlEscape(p$url, attribute = TRUE),
+        '" target="_blank" rel="noopener noreferrer">',
+        "View online ↗</a>"
+      )
+    }
+
+    # Poster, image or slides
+
+    if (nzchar(p$pdf) &&
+        (grepl("^https?://", p$pdf) ||
+         grepl("^documents/[^?#]+\\.(pdf|png|jpg|jpeg|webp)$",
+               p$pdf, ignore.case = TRUE))) {
+
+      file_type <- tolower(tools::file_ext(p$pdf))
+
+      link_label <- if (presentation_type == "Poster") {
+        "View poster"
+      } else {
+        "View slides"
+      }
+
+      reference <- paste0(
+        reference,
+        '<div class="presentation-materials">',
+        '<a href="',
+        htmlEscape(p$pdf, attribute = TRUE),
+        '" target="_blank" rel="noopener noreferrer">',
+        link_label,
+        " (", toupper(file_type), ") ↗",
+        "</a></div>"
+      )
+    }
+
+    # Display the reference
+
+    cat(
+      '<div class="apa-reference">',
+      reference,
+      '</div>\n\n',
+      sep = ""
+    )
+  }
+}
+```
+
+::: {.panel-tabset}
+
+## Posters
+
+```{r}
+#| label: poster-presentations
+#| results: asis
+
+format_presentations("Poster")
+```
+
+## Talks
+
+```{r}
+#| label: talk-presentations
+#| results: asis
+
+format_presentations("Talk")
+```
+
+:::
+
+::::

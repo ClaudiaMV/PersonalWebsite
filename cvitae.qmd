@@ -1,0 +1,18 @@
+---
+title: "cvitae"
+---
+
+
+[← Back to Home](index.qmd){.back-home}
+
+
+```{=html}
+ <section class="site-section" id="cv">
+    <h2>Curriculum vitae</h2>
+    <div class="section-content">
+      <div class="cv-actions"><a class="outline-button" href="documents/CV/CV.pdf" download>Download CV</a><a class="outline-button" href="documents/CV/GallupReport.pdf">CliftonStrengths report ↗</a></div>
+      <iframe class="cv-preview" src="documents/CV/CV.pdf" title="Curriculum vitae PDF" loading="lazy"></iframe>
+    </div>
+  </section>
+```
+
