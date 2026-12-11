@@ -1,28 +1,168 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
-:root {
-  --hero: #0a0b12;
-  --page: #0a0b12;
-  --gold: #a5834b;
-  --link: #4CA5C7;
-  --link-hover: #f1eee7;
-  --olive: #878657;
-  --ink: #f1eee7;
-  --muted: #c0bdb8;
-  --line: #393b40;
-  --font: 'Poppins', 'Avenir', 'Century Gothic', 'Trebuchet MS', sans-serif;
-  --bs-body-bg: var(--page);
-  --bs-body-color: var(--ink);
-  --bs-body-font-family: var(--font);
-}
-html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 1rem; }
-body { margin: 0; padding: 0 !important; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.65; }
-/* Remove the standard Quarto title and page gutters for the custom homepage. */
-#title-block-header, #quarto-header, #quarto-margin-sidebar, #quarto-sidebar { display: none !important; }
-#quarto-content { display: block !important; padding: 0 !important; margin: 0 !important; }
-main.content, #quarto-document-content { display: block; width: 100%; max-width: none; margin: 0 !important; padding: 0 !important; }
-.personal-site, .personal-site * { box-sizing: border-box; }
-.personal-site h1, .personal-site h2, .personal-site h3, .personal-site h4 { font-family: var(--font); border: 0; padding: 0; margin: 0; font-weight: 400; line-height: 1.2; }
+/*
+  PERSONAL WEBSITE — STYLESHEET
+  Edit colours in section 1; edit content in the .qmd or CSV files.
+  CSS controls appearance, not publication or news content.
+  Keep the rule order: later rules can override earlier ones.
+  Responsive overrides are in sections 14 and 17.
+*/
 
+/* ==========================================================
+   1. FONT IMPORT AND GLOBAL DESIGN SETTINGS
+   ========================================================== */
+/* Loads Outfit from Google Fonts; see --font below for the actual font stack. */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap");
+
+/* Edit these variables to change the colour palette across the website. Bootstrap variables connect Quarto to the same palette. */
+:root {
+  --hero: #0a0b12; /* Homepage background */
+  --page: #0a0b12; /* General page background */
+  --gold: #a5834b; /* Accent colour for headings and selected links */
+  --link: #4CA5C7; /* Default link colour */
+  --link-hover: #f1eee7; /* Link colour on hover */
+  --olive: #878657; /* Button background */
+  --ink: #f1eee7; /* Primary text colour */
+  --muted: #c0bdb8; /* Secondary text and biography colour */
+  --line: #393b40; /* Borders and separators */
+  --font: "Monserrat", "Monserrat", "Poppins", "Poppins", sans-serif; /* Font preference order; note that Outfit is imported above but Poppins is preferred here */
+  --bs-body-bg: var(--page); /* Quarto/Bootstrap background */
+  --bs-body-color: var(--ink); /* Quarto/Bootstrap text */
+  --bs-body-font-family: var(--font); /* Quarto/Bootstrap font */
+}
+
+/* TYPOGRAPHY SETTINGS */
+
+--font-body: 16px;
+--font-small: 13px;
+--font-caption: 11px;
+
+--font-h1: 36px;
+--font-h2: 30px;
+--font-h3: 22px;
+--font-h4: 18px;
+
+--weight-light: 300;
+--weight-normal: 400;
+--weight-medium: 500;
+--weight-bold: 600;
+
+--line-height-body: 1.65;
+--line-height-heading: 1.3;
+
+/* ==========================================================
+   2. GLOBAL PAGE DEFAULTS
+   ========================================================== */
+/* Dark browser controls, smooth scrolling and spacing when jumping to anchors. */
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+/* Default background, text, font size and line spacing for all pages. */
+/* ==================================================
+   GLOBAL TYPOGRAPHY
+   Applies to all pages unless explicitly overridden.
+   ================================================== */
+
+/* Main body text and paragraphs */
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+p {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+
+/* Shared heading styles */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  color: var(--gold);
+  font-weight: 300;
+  border: none;
+  line-height: 1.3;
+}
+
+
+/* Individual heading sizes */
+
+h1 {
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+h4 {
+  font-size: 18px;
+}
+
+h5 {
+  font-size: 16px;
+}
+
+h6 {
+  font-size: 14px;
+}
+
+/* ==========================================================
+   3. QUARTO LAYOUT OVERRIDES
+   ========================================================== */
+#title-block-header, #quarto-header, #quarto-margin-sidebar, #quarto-sidebar {
+  display: none !important;
+}
+
+#quarto-content {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+main.content, #quarto-document-content {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+h1, h2, h3, h4 {
+  border-bottom: none !important;
+}
+
+/* ==========================================================
+   4. SHARED HOMEPAGE STYLES
+   ========================================================== */
+.personal-site, .personal-site * {
+  box-sizing: border-box;
+}
+
+/* Shared heading defaults; individual headings below can override these values. */
+.personal-site h1, .personal-site h2, .personal-site h3, .personal-site h4 {
+  font-family: var(--font);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Default link colour and transition. More specific link rules may override this. */
 .personal-site a {
   color: var(--link);
   text-decoration: none;
@@ -33,29 +173,165 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   color: var(--link-hover);
 }
 
+/* Keyboard focus outline; retain this for accessibility. */
+.personal-site a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
 
-.personal-site a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
-.hero { background: var(--hero); min-height: min(82vh, 780px); display: flex; flex-direction: column; justify-content: space-between; }
-.hero-content { width: min(100%, 1500px); margin: 0 auto; padding: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px; align-items: start; }
-.identity { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
-.portrait { position: relative; flex: 0 0 clamp(105px, 15vw, 205px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #222428; color: var(--muted); font-size: 24px; }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); }
-.portrait img[hidden] { display: none; }
-.identity h1 { color: var(--gold); font-size: clamp(23px, 2.8vw, 38px); text-transform: uppercase; letter-spacing: .15em; }
-.identity p { color: var(--gold); text-transform: uppercase; font-size: clamp(12px, 1.3vw, 17px); letter-spacing: .15em; margin: 6px 0 0; }
-.about { display: flex; flex-direction: column; align-items: flex-end; text-align: right; padding-top: 8px; }
-.research-logo { display: block; width: clamp(185px, 24vw, 320px); height: auto; margin: 0 -10px 18px 0; }
-.about h2 { color: var(--gold); font-size: clamp(25px, 2.6vw, 34px); text-transform: uppercase; }
-.pronouns { color: var(--gold); font-size: 15px; text-transform: uppercase; margin: 0 0 12px; }
-.bio { color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); line-height: 1.45; letter-spacing: .10em; max-width: 540px; margin: 0 0 30px; }
-.personal-site .contact-button { display: inline-block; background: var(--olive); color: #fff; text-transform: uppercase; letter-spacing: .15em; font-size: 13px; padding: 15px 25px; }
-.personal-site .contact-button:hover { background: var(--gold); color: var(--hero); }
 
+/* ==========================================================
+   5. HOMEPAGE: TWO-COLUMN LAYOUT
+   ========================================================== */
+/* Main homepage area. min-height controls the minimum vertical space. */
+.hero {
+  background: var(--hero);
+  min-height: min(82vh, 780px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Main grid. Change the two fr values to adjust left/right column proportions; gap separates columns; padding controls outer space. */
+.hero-content {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+
+/* ==========================================================
+   6. HOMEPAGE: PORTRAIT, NAME AND TITLE
+   ========================================================== */
+/* Align the portrait beside the name. gap controls the distance between them. */
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+/* Circle size is controlled by flex-basis (min, responsive, max). border-radius: 50% makes it circular. */
+.portrait {
+  position: relative;
+  flex: 0 0 clamp(200px, 15vw, 205px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #222428;
+  color: var(--muted);
+  font-size: 24px;
+}
+
+/* object-fit: cover crops the image to fill the circle; grayscale(100%) makes it black and white. */
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+/* Hide a failed image so the initials remain visible. */
+.portrait img[hidden] {
+  display: none;
+}
+
+/* Name: colour, responsive font size and letter spacing. */
+.identity h1 {
+  color: var(--gold);
+  font-size: clamp(18px, 2.8vw, 38px);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+
+/* Academic title: font size, spacing and distance below the name. */
+.identity p {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: clamp(12px, 1.3vw, 17px);
+  letter-spacing: .15em;
+  margin: 6px 0 0;
+}
+
+
+/* ==========================================================
+   7. HOMEPAGE: BIOGRAPHY AND LOGO
+   ========================================================== */
+/* Right column alignment. flex-end and right align the biography to the right. */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  padding-top: 8px;
+}
+
+/* Change width to resize the logo; margin controls the space around it. */
+.research-logo {
+  display: block;
+  width: clamp(185px, 24vw, 320px);
+  height: auto;
+  margin: 0 -10px 18px 0;
+}
+
+/* ABOUT ME heading size and colour. */
+.about h2 {
+  color: var(--gold);
+  font-size: clamp(25px, 2.6vw, 34px);
+  text-transform: uppercase;
+}
+
+/* Pronoun text size and space underneath. */
+.pronouns {
+  color: var(--gold);
+  font-size: 15px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+/* Biography text: font size, line height, letter spacing, maximum width and paragraph spacing. */
+.bio {
+  color: var(--muted);
+  font-size: clamp(12px, 1.4vw, 16px);
+  line-height: 1.45;
+  letter-spacing: .12em;
+  max-width: 540px;
+  margin: 0 0 30px;
+}
+
+/* REACH OUT button: background, font, letter spacing and internal padding. */
+.personal-site .contact-button {
+  display: inline-block;
+  background: var(--olive);
+  color: #f1eee7;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: 13px;
+  padding: 15px 25px;
+}
+
+.personal-site .contact-button:hover {
+  background: var(--gold);
+  color: var(--hero);
+}
+
+
+/* ==========================================================
+   8. HOMEPAGE: VERTICAL NAVIGATION
+   ========================================================== */
 .left-column {
   display: flex;
   flex-direction: column;
 }
 
+/* Vertical menu. margin: top right bottom left; 160px is the distance below the identity, 25px is the left indentation. gap separates menu items. */
 .home-navigation {
   display: flex;
   flex-direction: column;
@@ -67,24 +343,113 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   padding: 0;
 }
 
-.home-navigation a { color: var(--ink); text-transform: uppercase; font-size: 13px; letter-spacing: .18em; padding: 8px 0; }
-.home-navigation a:hover { color: var(--gold); }
+/* Menu link appearance; edit font-size, letter-spacing and padding here. */
+.home-navigation a {
+  color: var(--ink);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .18em;
+  padding: 8px 0;
+}
+
+.home-navigation a:hover {
+  color: var(--gold);
+}
 
 
-.site-section { padding: 48px clamp(24px, 5vw, 75px) 85px; border-top: none; min-height: 330px; }
-.site-section > h2 { text-align: center; text-transform: uppercase; color: var(--gold); font-size: clamp(24px, 2.4vw, 32px); font-weight: 300;margin-bottom: 44px; }
+/* ==========================================================
+   9. SUBPAGES: HEADINGS AND CONTENT WIDTH
+   ========================================================== */
+/* Subpage outer spacing and minimum height. border-top: none removes the divider. */
+.site-section {
+  padding: 48px clamp(24px, 5vw, 75px) 85px;
+  border-top: none;
+  min-height: 330px;
+}
 
-.section-content { max-width: 1040px; margin: 0 auto; }
-.news-entry { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 16px 0 30px; }
-.news-entry time { color: var(--ink); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-.news-entry h3 { color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 8px; }
-.news-entry p { color: var(--muted); max-width: 650px; margin: 0; }
-.section-label { color: var(--gold); font-size: 19px; margin-bottom: 15px !important; }
+/* Subpage heading: font-weight 300 is thin; margin-bottom controls the gap below. */
+.site-section > h2 {
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 300;
+  margin-bottom: 44px;
+    /* Remove Quarto's default line under the title */
+  border-bottom: none;
 
-.publication-entry { padding: 20px 0; border-bottom: none; }
-.publication-entry h4 { font-size: 20px; margin-bottom: 5px; }
-.publication-entry p { margin: 4px 0; color: var(--muted); }
-.publication-year { font-size: 13px; color: var(--gold) !important; }
+}
+
+/* Maximum width of the subpage content. */
+.section-content {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================================
+   10. ORIGINAL NEWS PAGE STYLES
+   ========================================================== */
+/* Older news-page layout; distinct from expandable homepage NEWS below. */
+.news-entry {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0 30px;
+}
+
+.news-entry time {
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.news-entry h3 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.news-entry p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 15px !important;
+}
+
+
+/* ==========================================================
+   11. ORIGINAL PUBLICATION ENTRY STYLES
+   ========================================================== */
+/* Older manually written publication entries; CSV references use .apa-reference below. */
+.publication-entry {
+  padding: 20px 0;
+  border-bottom: none;
+}
+
+.publication-entry h4 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.publication-entry p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+.publication-year {
+  font-size: 13px;
+  color: var(--gold) !important;
+}
 
 .publication-entry a {
   color: var(--link);
@@ -97,11 +462,40 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
 }
 
 
-.resource-list { padding: 0; margin: 0; list-style: none; }
-.resource-list li { border-bottom: none; }
-.resource-list a { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; color: var(--ink); }
-.resource-list a span { color: var(--gold); white-space: nowrap; }
-.cv-actions, .social-links { display: flex; flex-wrap: wrap; gap: 15px 25px; justify-content: center; }
+/* ==========================================================
+   12. RESOURCE LISTS AND CV BUTTONS
+   ========================================================== */
+/* Remove list bullets and default indentation. */
+.resource-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.resource-list li {
+  border-bottom: none;
+}
+
+.resource-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  color: var(--ink);
+}
+
+.resource-list a span {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Centre and wrap buttons/links on the original standalone pages. */
+.cv-actions, .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 25px;
+  justify-content: center;
+}
 
 .cv-actions .outline-button {
   padding: 10px 18px;
@@ -115,18 +509,131 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   color: var(--hero);
 }
 
-.cv-preview { display: block; width: 100%; height: min(900px, 85vh); border: 1px solid var(--line); margin-top: 24px; }
-.socials-section { min-height: 240px; }
-.personal-footer { border-top: none; padding: 24px clamp(24px, 5vw, 75px); display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 13px; }
-@media (max-width: 850px) { .hero-content { grid-template-columns: 1fr; gap: 36px; } .about { align-items: flex-start; text-align: left; } .research-logo { align-self: flex-end; width: 190px; margin: -8px 0 12px; } .hero { min-height: auto; } .home-navigation { justify-content: flex-start; gap: 14px 25px; } }
-@media (max-width: 480px) { .identity { align-items: center; gap: 15px; } .portrait { flex-basis: 85px; } .identity h1 { font-size: 23px; } .identity p { font-size: 11px; } .hero-content { padding: 24px; } .research-logo { align-self: center; } .home-navigation { padding: 15px 24px 25px; } .home-navigation a { font-size: 11px; } .news-entry { grid-template-columns: 1fr; gap: 8px; } .site-section { padding-bottom: 50px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+/* Size of the embedded CV PDF viewer. */
+.cv-preview {
+  display: block;
+  width: 100%;
+  height: min(900px, 85vh);
+  border: 1px solid var(--line);
+  margin-top: 24px;
+}
+
+/* Minimum height for the original standalone Socials page. */
+.socials-section {
+  min-height: 240px;
+}
 
 
-/* ==========================================
-   PUBLICATIONS — INTERACTIVE TABS
-   ========================================== */
+/* ==========================================================
+   13. ORIGINAL FOOTER STYLES
+   ========================================================== */
+/* Original footer; current homepage social links use .social-footer below. */
+.personal-footer {
+  border-top: none;
+  padding: 24px clamp(24px, 5vw, 75px);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
 
+
+/* ==========================================================
+   14. RESPONSIVE LAYOUT AND ACCESSIBILITY
+   ========================================================== */
+/* Tablet and smaller screens: stack columns and adjust navigation. */
+@media (max-width: 850px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .research-logo {
+    align-self: flex-end;
+    width: 190px;
+    margin: -8px 0 12px;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .home-navigation {
+    justify-content: flex-start;
+    gap: 14px 25px;
+  }
+
+}
+
+/* Small phones: reduce portrait, text and spacing. */
+@media (max-width: 480px) {
+  .identity {
+    align-items: center;
+    gap: 15px;
+  }
+
+  .portrait {
+    flex-basis: 90px;
+  }
+
+  .identity h1 {
+    font-size: 18px;
+  }
+
+  .identity p {
+    font-size: 11px;
+  }
+
+  .hero-content {
+    padding: 24px;
+  }
+
+  .research-logo {
+    align-self: center;
+  }
+
+  .home-navigation {
+    padding: 15px 24px 25px;
+  }
+
+  .home-navigation a {
+    font-size: 11px;
+  }
+
+  .news-entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .site-section {
+    padding-bottom: 50px;
+  }
+
+}
+
+/* Respect the visitor’s reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+
+}
+
+
+/* ==========================================================
+   15. INTERACTIVE TABS (PUBLICATIONS AND PRESENTATIONS)
+   ========================================================== */
+/* Tab bar alignment, spacing between tabs and vertical margins. */
 .panel-tabset .nav-tabs {
   display: flex;
   justify-content: center;
@@ -136,8 +643,7 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   margin-bottom: 30px;
 }
 
-/* Inactive tabs */
-
+/* Inactive tab typography, padding and colour. */
 .panel-tabset .nav-tabs .nav-link {
   background: transparent;
   border: none;
@@ -152,22 +658,18 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   transition: color 0.2s ease;
 }
 
-/* Active tab */
-
+/* Selected tab colour; border-bottom: none keeps it underline-free. */
 .panel-tabset .nav-tabs .nav-link.active {
   background: transparent;
   color: #a5834b;
   border-bottom: none;
 }
 
-/* Hover effect */
-
 .panel-tabset .nav-tabs .nav-link:hover {
   color: #a5834b;
 }
 
-/* Content underneath the tabs */
-
+/* Space around the content shown under a selected tab. */
 .panel-tabset .tab-content {
   background: transparent;
   border: none;
@@ -175,10 +677,10 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
 }
 
 
-
-
-/* Back to Home navigation */
-
+/* ==========================================================
+   16. BACK TO HOME LINK
+   ========================================================== */
+/* Back link placement, typography and colour on subpages. */
 .back-home {
   display: inline-block;
   color: var(--gold);
@@ -198,27 +700,30 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
 }
 
 
+/* ==========================================================
+   17. MOBILE NAVIGATION OVERRIDE
+   Keep this after the earlier mobile rules so these values win.
+   ========================================================== */
+/* Tablet and smaller screens: stack columns and adjust navigation. */
 @media (max-width: 850px) {
   .home-navigation {
     margin: 30px 0 0 0;
     padding: 0;
     gap: 10px;
   }
+
 }
 
 
-
-/* ==========================================
-   CONTACT FORM
-   ========================================== */
-
+/* ==========================================================
+   18. EXPANDABLE CONTACT FORM
+   ========================================================== */
+/* Maximum width and alignment of the expandable contact panel. */
 .contact-panel {
   width: 100%;
   max-width: 540px;
   text-align: right;
 }
-
-/* Reach Out button */
 
 .contact-panel summary {
   list-style: none;
@@ -234,8 +739,7 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   color: var(--hero);
 }
 
-/* Form layout */
-
+/* Field spacing and distance below the Reach Out button. */
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -245,8 +749,6 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   width: 100%;
 }
 
-/* Field labels */
-
 .contact-form label {
   color: var(--gold);
   font-family: var(--font);
@@ -255,8 +757,6 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   text-transform: uppercase;
   letter-spacing: .12em;
 }
-
-/* Text fields */
 
 .contact-form input,
 .contact-form textarea {
@@ -271,15 +771,11 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   margin-bottom: 8px;
 }
 
-/* Placeholder text */
-
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
   color: var(--muted);
   opacity: .6;
 }
-
-/* Selected field */
 
 .contact-form input:focus,
 .contact-form textarea:focus {
@@ -287,12 +783,12 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   border-color: var(--gold);
 }
 
+/* Allow vertical resizing of the message field. */
 .contact-form textarea {
   resize: vertical;
 }
 
-/* Send button */
-
+/* Submit button colour, position, typography and size. */
 .send-button {
   align-self: flex-end;
   background: var(--olive);
@@ -318,24 +814,22 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   cursor: wait;
 }
 
-/* Submission confirmation */
-
+/* Appearance of submission confirmation/error text. */
 #form-status {
   color: var(--gold);
   font-size: 14px;
   text-align: right;
 }
 
-/* ==========================================
-   EXPANDABLE NEWS
-   ========================================== */
 
+/* ==========================================================
+   19. EXPANDABLE HOMEPAGE NEWS
+   ========================================================== */
 .news-panel {
   width: 100%;
 }
 
-/* NEWS navigation label */
-
+/* NEWS label; keep typography consistent with the regular navigation links. */
 .news-panel summary {
   list-style: none;
   cursor: pointer;
@@ -347,33 +841,28 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   padding: 8px 0;
 }
 
-/* Remove the default triangle */
-
 .news-panel summary::-webkit-details-marker {
   display: none;
 }
 
-/* Expand and collapse symbols */
-
+/* Symbol shown when NEWS is closed; margin-left controls its distance from the label. */
 .news-panel summary::after {
   content: "+";
   margin-left: 15px;
   color: var(--gold);
 }
 
+/* Symbol shown when NEWS is expanded. */
 .news-panel[open] summary::after {
   content: "−";
 }
-
-/* Hover and active colours */
 
 .news-panel summary:hover,
 .news-panel[open] summary {
   color: var(--gold);
 }
 
-/* Expanded news container */
-
+/* Expanded content width, indentation, margins and decorative vertical line. */
 .news-content {
   max-width: 380px;
   margin: 15px 0 10px 0;
@@ -382,12 +871,12 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   text-align: left;
 }
 
-/* Individual news entries */
-
+/* Vertical space between news announcements. */
 .news-item {
   margin-bottom: 20px;
 }
 
+/* News date typography and colour. */
 .news-item time {
   color: var(--gold);
   font-size: 11px;
@@ -395,6 +884,7 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   letter-spacing: .1em;
 }
 
+/* News announcement typography and spacing below the date. */
 .news-item p {
   color: var(--muted);
   font-size: 14px;
@@ -403,26 +893,30 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
   margin: 6px 0 0;
 }
 
-/* SOCIAL AND ACADEMIC PROFILES */
 
+/* ==========================================================
+   20. SOCIAL AND ACADEMIC PROFILE FOOTER
+   ========================================================== */
+/* Footer alignment, space between links, outer spacing and optional top divider. This is not fixed to the viewport. */
 .social-footer {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 35px;
-  padding: 25px 40px;
+  padding: 25px 40px 90px;;
   margin-top: 30px;
   border-top: none;
 }
 
+/* Footer link colour, size, weight and letter spacing. */
 .personal-site .social-footer a {
   color: var(--gold);
   font-family: var(--font);
   font-size: 12px;
   font-weight: 300;
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: .15em;
   text-decoration: none;
 }
 
@@ -431,21 +925,22 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
 }
 
 
-/* APA PUBLICATION REFERENCES */
-
+/* ==========================================================
+   21. CSV-GENERATED APA REFERENCES
+   ========================================================== */
+/* APA-style references generated by the CSV-based pages. padding-left and negative text-indent create hanging indentation; margin-bottom separates entries. */
 .apa-reference {
   color: var(--muted);
   font-family: var(--font);
   font-size: 16px;
   font-weight: 300;
   line-height: 1.8;
-
   padding-left: 2em;
   text-indent: -2em;
-
   margin-bottom: 25px;
 }
 
+/* DOI and other reference links; overflow-wrap prevents long URLs from overflowing. */
 .apa-reference a {
   color: var(--link, #4CA5C7);
   text-decoration: none;
@@ -454,4 +949,130 @@ main.content, #quarto-document-content { display: block; width: 100%; max-width:
 
 .apa-reference a:hover {
   color: var(--ink);
+}
+
+
+    
+  
+/* ==========================================================
+   TUTORIALS: EDITORIAL GRID
+   Append this section to styles.css.
+   ========================================================== */
+
+/* Introductory text above the grid */
+.tutorial-intro {
+  text-align: center;
+  color: var(--muted);
+  max-width: 750px;
+  margin: 0 auto 40px;
+}
+
+/* Two equal columns; adjust gap for spacing between cards. */
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Individual cards: change padding or border to adjust appearance. */
+.tutorial-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 30px;
+  gap: 14px;
+  transition: border-color .18s;
+}
+.tutorial-card:hover { border-color: var(--gold); }
+
+/* Small decorative topic icon */
+.tutorial-icon { width: 30px; height: 30px; color: var(--gold); }
+
+/* Category label */
+.tutorial-category {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* Tutorial title */
+.tutorial-card .tutorial-title {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.3;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Description */
+.tutorial-description {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Keep difficulty and link aligned near the bottom of each card. */
+.tutorial-meta { margin-top: auto; padding-top: 10px; }
+.tutorial-level { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.tutorial-card .tutorial-link {
+  color: var(--link, #4CA5C7);
+  font-size: 13px;
+  text-decoration: none;
+}
+.tutorial-card .tutorial-link:hover { color: var(--link-hover, var(--ink)); }
+.tutorial-unavailable { color: var(--muted); font-size: 13px; }
+
+/* Mobile: one card per row. */
+@media (max-width: 700px) {
+  .tutorial-grid { grid-template-columns: 1fr; gap: 18px; }
+  .tutorial-card { padding: 24px; }
+}
+
+
+/* Resources: introductory paragraphs and educational-use statement. */
+.tutorial-intro.resource-prose {
+  max-width: 1040px;
+  text-align: left;
+  line-height: 1.75;
+}
+.resource-use-note {
+  max-width: 1040px;
+  margin: 45px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.resource-use-note strong { color: var(--gold); }
+.resource-prose a { color: var(--link, #4CA5C7); }
+.tutorial-personal-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Resources — Subheading only */
+
+h3.resource-subheading,
+.resource-subheading > h3 {
+  color: var(--gold);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: none;
+  margin-top: 30px;
+  margin-bottom: 15px;
 }
